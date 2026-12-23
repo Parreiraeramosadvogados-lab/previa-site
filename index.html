@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Opria Academy · Aprenda a montar agentes de IA</title>
+  <meta name="description" content="Centro de capacitação em inteligência artificial. Aprenda a montar agentes de IA ou peça para a Opria montar na sua empresa.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070708">
+  <link rel="icon" href="assets/brasao-64.png">
+  <link rel="preload" as="image" href="assets/coruja-leve.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>window.__letra=new Promise(function(r){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Grand+Hotel&display=swap';l.onload=function(){document.fonts.load('500 60px "Hanken Grotesk"').then(r,r)};l.onerror=r;document.head.appendChild(l)})</script>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&scrollY<40){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},4500)}</script>
+  <link rel="stylesheet" href="css/style.css?v=93">
+  <link rel="stylesheet" href="css/portas.css?v=71">
+  <link rel="stylesheet" href="css/agente.css?v=79">
+  <link rel="stylesheet" href="css/fim.css?v=9">
+  <link rel="stylesheet" href="css/gente.css?v=74">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-shell" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F1F5FF"/><stop offset="1" stop-color="#B7C6EC"/></linearGradient><linearGradient id="g-visor" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#28336E"/><stop offset=".5" stop-color="#0D1336"/><stop offset="1" stop-color="#070A20"/></linearGradient><linearGradient id="g-shade" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#050822" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="g-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F4F6FA"/><stop offset="1" stop-color="#DCE2EC"/></linearGradient>
+    <radialGradient id="g-ig" cx=".3" cy="1.070" r="1.150"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient>
+    <radialGradient id="g-ig2" cx="-.1" cy=".07" r=".75"><stop offset="0" stop-color="#3771C8"/><stop offset=".13" stop-color="#3771C8"/><stop offset="1" stop-color="#6600FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-meta" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0064E1"/><stop offset=".5" stop-color="#0082FB"/><stop offset="1" stop-color="#0064E0"/></linearGradient>
+    <linearGradient id="g-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EADBC3"/><stop offset="1" stop-color="#BF9565"/></linearGradient>
+    <radialGradient id="g-glow"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE3A1" stop-opacity=".45"/><stop offset="1" stop-color="#FFE3A1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A2B"/><stop offset=".45" stop-color="#D9A561"/><stop offset="1" stop-color="#7C4E24"/></linearGradient>
+    <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0866FF" stop-opacity=".22"/><stop offset="1" stop-color="#0866FF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#g-ig)"/><rect width="24" height="24" rx="6" fill="url(#g-ig2)"/><rect x="4.200" y="4.200" width="15.600" height="15.600" rx="4.700" fill="none" stroke="#fff" stroke-width="1.750"/><circle cx="12" cy="12" r="3.700" fill="none" stroke="#fff" stroke-width="1.750"/><circle cx="16.600" cy="7.400" r="1.100" fill="#fff"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488 11.815 11.815 0 0012.050 0z"/><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347"/></symbol>
+  <symbol id="i-meta" viewBox="0 0 28 20"><path d="M2.300 13.600C2.300 8 5 3 8.300 3c5 0 7.200 14 12.600 14 2.900 0 4.500-2.100 4.500-5.200C25.400 7 23 3 19.600 3c-4.900 0-7.500 14-13.300 14-2.500 0-4-1.200-4-3.400z" fill="none" stroke="url(#g-meta)" stroke-width="3.300"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.500C5.500 15.600 2.800 12.400 2.800 8.900c0-2.700 2.100-4.800 4.700-4.800 1.900 0 3.500 1 4.500 2.700 1-1.700 2.600-2.700 4.500-2.700 2.600 0 4.700 2.100 4.700 4.800 0 3.500-2.700 6.700-9.200 11.600z" fill="var(--f,none)" stroke="var(--s,currentColor)" stroke-width="1.900" stroke-linejoin="round"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.700 17.500A9.900 9.900 0 1 0 17.300 21l4.200 1z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 3L9.300 10.200M22 3l-7 18.500-5.700-11.300L2 3z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19.500 21L12 14l-7.500 7V3h15z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="13.500" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.900"/><path d="M15.500 11l6-3.500v9l-6-3.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.500 3.500l3 .7 1.300 4-2 1.700a13 13 0 0 0 5.300 5.300l1.700-2 4 1.300.7 3c-.300 1.700-1.700 3-3.400 3C10 20.500 3.500 14 3.500 6.900c0-1.700 1.300-3.100 3-3.400z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.500L12 4l8 6.500V20h-5.500v-5.500h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="m-tela" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 14V8.500M9.300 11L12 8.300l2.700 2.700" stroke="currentColor" stroke-width="1.900" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-mao" viewBox="0 0 24 24"><path d="M7.500 12V6.200a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V5.800a1.500 1.500 0 0 1 3 0V14c0 4-2 7-5.500 7-3 0-4.300-1.600-5.700-4.300L3.600 13.300c.900-1.100 2.300-.900 3.900 1.200" stroke="currentColor" stroke-width="1.900" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-gente" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.300" stroke="currentColor" stroke-width="1.900" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.800 19c.5-3.500 3-5 6.200-5s5.700 1.500 6.200 5M15.500 5.500a3.200 3.200 0 0 1 0 6M17.500 14.300c2.200.6 3.400 2.200 3.700 4.700" stroke="currentColor" stroke-width="1.900" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-chat" viewBox="0 0 24 24"><path d="M4 5h16v11.500H9L4 20.500zM8 9.200h8M8 12.500h5.500" stroke="currentColor" stroke-width="1.900" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-doc" viewBox="0 0 24 24"><path d="M6 3h8.500L19 7.500V21H6zM14 3v5h5M9 12.500h7M9 16.500h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.800 9c-.500-1-1.500-1.500-2.800-1.500-1.600 0-2.700.800-2.700 2 0 2.800 5.600 1.300 5.600 4.200 0 1.300-1.200 2.100-2.900 2.100-1.400 0-2.500-.600-3-1.700M12 6v12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.500 10h17M8 3v4M16 3v4M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.500" y="2.500" width="7" height="12" rx="3.500" fill="none" stroke="currentColor" stroke-width="1.900"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 11.500L21 3l-4.500 18-4.300-7z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.500l14 8.500-14 8.500z" fill="currentColor"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c.6-4.500 3.800-6.500 8-6.500s7.400 2 8 6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11m-4.500-4.500L15 10l-4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  
+</svg>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#topo" aria-label="Opria Academy, início"><img src="assets/brasao-144.webp" alt="" width="36" height="36"><span>Opria Academy</span></a>
+  <nav class="nav__links" id="links" aria-label="Seções"><a href="#aprender">Aprender IA</a><a href="#mentoria">Mentoria</a><a href="#empresas">Empresas</a><a href="#advisor">Advisor</a><a href="#quem-somos">Quem somos</a><a class="only-menu" href="#conversa">Falar com a gente</a></nav>
+  <a class="btn btn--ln btn--sm nav__cta" href="#conversa">Falar com a gente</a>
+  <button class="nav__menu" id="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</header>
+
+<main>
+  <section class="hero" id="topo">
+    <canvas id="orbe" aria-hidden="true"></canvas>
+    <div class="hero__copy">
+      <p class="hero__what"><b></b>Centro de capacitação em inteligência artificial</p>
+      <h1 class="hero__title">Aprenda a montar agentes de IA <span class="l2">que trabalham por você.</span></h1>
+      <p class="hero__lead">Eles criam o anúncio, atendem no WhatsApp, marcam a reunião e atualizam o CRM. Se preferir, a Opria monta na sua empresa.</p>
+      <div class="hero__ask"><p class="hero__who">Quem é você?</p>
+      <div class="hero__btns">
+        <a class="btn btn--or" href="#aprender" data-magnetic><span>Quero aprender IA</span></a>
+        <a class="btn btn--ln" href="#empresas" data-magnetic><span>Tenho uma empresa</span></a>
+      </div></div>
+    </div>
+
+    <div class="arena" id="arena">
+    <div class="scene" id="scene" role="group" aria-label="Demonstração: quatro agentes criam um anúncio, atendem o cliente no WhatsApp, marcam a reunião, atualizam o CRM e respondem no Instagram.">
+      <div class="track" id="track">
+
+        <div class="unit unit--ads" data-unit="ads"><button class="bot" type="button" data-bot="ads" style="--c:#2F7BFF" aria-label="Coruja Tráfego">
+        <span class="bot__tag"><b>Tráfego</b><i data-say></i></span>
+        <span class="bot__flip"><span class="opi"></span><i class="eyes" hidden></i></span>
+      </button>
+          <div class="win"><div class="wb"><i></i><i></i><i></i><span><svg class="ic " aria-hidden="true"><use href="#i-meta"/></svg>adsmanager.facebook.com</span><b data-clock>14:32</b></div><div class="ads">
+            <aside class="rail"><svg class="ic rail__meta" aria-hidden="true"><use href="#i-meta"/></svg><svg class="ic is-sel" aria-hidden="true"><use href="#i-grid"/></svg><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg><svg class="ic " aria-hidden="true"><use href="#i-user"/></svg><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg></aside>
+            <div class="ads__main">
+              <div class="ads__top"><b>Gerenciador de Anúncios</b><span class="ads__new" data-ads-new>+ Criar</span><span class="ads__acc"><span data-conta>Alvora Construtora</span></span><span class="ads__upd"><i></i>Atualizado agora</span></div>
+              <div class="ads__sum">
+                <div><small>Conversas</small><strong data-s-res></strong></div><div><small>Custo por conversa</small><strong data-s-cpr></strong></div><div class="hide-s"><small>Valor usado</small><strong data-s-spend></strong></div>
+                <svg class="spark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><path data-area fill="url(#g-area)"/><path data-line fill="none" stroke="#0866FF" stroke-width="2.200" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+              </div>
+              <table><thead><tr><th></th><th>Campanha</th><th class="hide-m">Veiculação</th><th class="hide-s">Orçamento</th><th>Conversas</th><th>Custo por conversa</th></tr></thead><tbody data-ads></tbody></table>
+              <div class="adc" data-adc aria-hidden="true">
+                <div class="adc__bar"><b data-f="titulo">Nova campanha</b><ol data-adc-steps><li>Campanha</li><li>Conjunto</li><li>Anúncio</li></ol></div>
+                <div class="adc__view"><div class="adc__form" data-adc-form>
+                  <section data-sec="0"><h4>Nome da campanha</h4><p class="fld" data-f="nome"></p><h4>Objetivo</h4><p class="opt"><i></i><span>Cadastros<small>Conversas no WhatsApp</small></span></p></section>
+                  <section data-sec="1"><h4>Orçamento diário</h4><p class="fld fld--s" data-f="verba"></p><h4>Público</h4><p class="tags" data-f="publico"></p><h4>Posicionamentos</h4><p class="opt"><i></i><span>Advantage+<small>Reels, Stories e Feed</small></span></p></section>
+                  <section data-sec="2"><h4>Mídia</h4><p class="up" data-f="midia"><span>+ Adicionar imagem</span></p><h4>Texto principal</h4><p class="fld fld--l" data-f="texto"></p></section>
+                </div></div>
+                <div class="adc__pre"><small>Prévia</small><div class="pv"><header><span class="av av--shop av--xs" data-letra>A</span><div><b data-arroba>alvora.construtora</b><small>Patrocinado</small></div></header><p data-pv="texto"></p><div class="pv__img"><img data-pv="img" alt=""></div><footer>Enviar mensagem</footer></div></div>
+                <div class="adc__foot"><span>Rascunho salvo</span><b data-f="publicar">Publicar</b></div>
+                <div class="adm" data-adm><div><b>Escolha um objetivo da campanha</b><ul><li>Reconhecimento</li><li>Tráfego</li><li>Engajamento</li><li data-f="objetivo">Cadastros</li><li>Promoção do app</li><li>Vendas</li></ul><p><span>Cancelar</span><b data-f="continuar">Continuar</b></p></div></div>
+              </div>
+              <div class="toast toast--ads" data-ads-toast><span></span></div>
+            </div>
+          </div></div><span class="ptr" data-ptr="ads" style="--c:#0866FF"><svg viewBox="0 0 20 20"><path d="M3 2l5.600 15 2.700-6.200L17.500 8.200z"/></svg></span>
+        </div>
+
+        <div class="unit unit--wa" data-unit="wa"><button class="bot" type="button" data-bot="wa" style="--c:#1FBF63" aria-label="Coruja Atendente">
+        <span class="bot__tag"><b>Atendente</b><i data-say></i></span>
+        <span class="bot__flip"><span class="opi"></span><i class="eyes" hidden></i></span>
+      </button>
+          <div class="win"><div class="wb"><i></i><i></i><i></i><span><svg class="ic " aria-hidden="true"><use href="#i-wa"/></svg>web.whatsapp.com</span><b data-clock>14:32</b></div><div class="wa">
+            <aside class="wa__rail"><svg class="ic is-sel" aria-hidden="true"><use href="#i-comment"/></svg><svg class="ic " aria-hidden="true"><use href="#i-phone"/></svg><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg><svg class="ic " aria-hidden="true"><use href="#i-user"/></svg><svg class="ic to-end" aria-hidden="true"><use href="#i-gear"/></svg></aside>
+            <div class="wa__home" data-wa-home><div class="wa__h"><b>WhatsApp</b><span><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></span></div><div class="wa__search">Pesquisar ou começar uma nova conversa</div><div class="wa__chips"><span>Tudo</span><span>Não lidas</span><span>Favoritos</span><span>Grupos</span></div><div class="wa__rows"><div data-wa-rows></div></div></div>
+            <div class="wa__chat">
+              <div class="wa__top"><span class="wa__back" data-wa-back><svg class="ic " aria-hidden="true"><use href="#i-back"/></svg></span><span class="av" data-wa-av>M</span><div><b data-wa-name>Marina Alves</b><small data-wa-state>online</small></div><svg class="ic to-right" aria-hidden="true"><use href="#i-video"/></svg><svg class="ic " aria-hidden="true"><use href="#i-search"/></svg></div>
+              <div class="wa__body"><div class="wa__msgs" data-wa-body></div></div>
+              <div class="wa__bar"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg><span class="wa__field" data-wa-input></span><span class="wa__go" data-wa-go><svg class="ic is-mic" aria-hidden="true"><use href="#i-mic"/></svg><svg class="ic is-send" aria-hidden="true"><use href="#i-up"/></svg></span></div>
+            </div>
+          </div></div><span class="ptr" data-ptr="wa" style="--c:#1FBF63"><svg viewBox="0 0 20 20"><path d="M3 2l5.600 15 2.700-6.200L17.500 8.200z"/></svg></span>
+        </div>
+
+        <div class="unit unit--crm" data-unit="crm"><button class="bot" type="button" data-bot="crm" style="--c:#FF6A1A" aria-label="Coruja Comercial">
+        <span class="bot__tag"><b>Comercial</b><i data-say></i></span>
+        <span class="bot__flip"><span class="opi"></span><i class="eyes" hidden></i></span>
+      </button>
+          <div class="win win--crm"><div class="wb"><i></i><i></i><i></i><span><svg class="ic " aria-hidden="true"><use href="#i-grid"/></svg>Opria CRM</span><b data-clock>14:32</b></div><div class="crm">
+            <aside class="rail rail--navy"><img src="assets/brasao-144.webp" alt="" width="24" height="24"><svg class="ic is-sel" aria-hidden="true"><use href="#i-grid"/></svg><svg class="ic " aria-hidden="true"><use href="#i-user"/></svg><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg></aside>
+            <div class="crm__main">
+              <div class="crm__top"><div><b>Funil de vendas</b><small><span data-conta>Alvora Construtora</span></small></div><p>Fechado no mês<strong data-total>R$ 3.690.000</strong></p></div>
+              <div class="board">
+                <section data-col="novo"><h3><i style="--d:#8FA3C8"></i>Novo contato<b>0</b></h3><div class="col"></div></section>
+                <section data-col="orcamento"><h3><i style="--d:#E0A93B"></i>Orçamento<b>0</b></h3><div class="col"></div></section>
+                <section data-col="reuniao"><h3><i style="--d:#6EC8FF"></i>Reunião<b>0</b></h3><div class="col"></div></section>
+                <section data-col="fechado"><h3><i style="--d:#0B8A93"></i>Fechado<b>0</b></h3><div class="col"></div></section>
+              </div>
+            </div>
+          </div></div><span class="ptr" data-ptr="crm" style="--c:#0B8A93"><svg viewBox="0 0 20 20"><path d="M3 2l5.600 15 2.700-6.200L17.500 8.200z"/></svg></span>
+        </div>
+
+        <div class="unit unit--ig" data-unit="ig"><button class="bot" type="button" data-bot="ig" style="--c:#F0327F" aria-label="Coruja Social">
+        <span class="bot__tag"><b>Social</b><i data-say></i></span>
+        <span class="bot__flip"><span class="opi"></span><i class="eyes" hidden></i></span>
+      </button>
+          <div class="win"><div class="wb"><i></i><i></i><i></i><span><svg class="ic " aria-hidden="true"><use href="#i-ig"/></svg><span>instagram.com/<span data-arroba>alvora.construtora</span></span></span><b data-clock>14:32</b></div><div class="ig">
+            <aside class="ig__nav"><strong class="ig__word">Instagram</strong><svg class="ic ig__glyph" aria-hidden="true"><use href="#i-ig"/></svg><span class="is-sel"><svg class="ic " aria-hidden="true"><use href="#i-home"/></svg><em>Página inicial</em></span><span class=""><svg class="ic " aria-hidden="true"><use href="#i-search"/></svg><em>Pesquisa</em></span><span class=""><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg><em>Reels</em></span><span class=""><svg class="ic " aria-hidden="true"><use href="#i-send"/></svg><em>Mensagens</em></span><span class=""><svg class="ic " aria-hidden="true"><use href="#i-heart"/></svg><em>Notificações</em></span><span class=""><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg><em>Criar</em></span><span class=""><svg class="ic " aria-hidden="true"><use href="#i-user"/></svg><em>Perfil</em></span></aside>
+            <div class="ig__img"><img data-ig-img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Piscina na cobertura de um prédio de alto padrão" width="1000" height="900"><span class="ig__price" data-ig-tag>Residencial Alvora, 240 m²</span><span class="ig__burst" data-burst></span></div>
+            <div class="ig__side">
+              <div class="ig__head"><span class="ring"><span class="av av--shop" data-letra>A</span></span><div><b data-arroba>alvora.construtora</b><small>Patrocinado</small></div><em>···</em></div>
+              <div class="ig__feed"><div class="ig__roll" data-ig-roll><ul class="ig__list" data-ig-list></ul></div></div>
+              <div class="ig__bar"><svg class="ic is-liked" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ic " aria-hidden="true"><use href="#i-comment"/></svg><svg class="ic " aria-hidden="true"><use href="#i-send"/></svg><svg class="ic to-right" aria-hidden="true"><use href="#i-save"/></svg></div>
+              <div class="ig__likes"><b data-likes>1.204</b> curtidas<div class="toast" data-ig-toast><svg class="ic " aria-hidden="true"><use href="#i-send"/></svg><span>Link enviado no direct</span></div></div>
+              <div class="ig__input"><span class="av av--shop av--xs" data-letra>A</span><span data-ig-input>Adicione um comentário...</span><b>Publicar</b></div>
+            </div>
+          </div></div><span class="ptr" data-ptr="ig" style="--c:#F0327F"><svg viewBox="0 0 20 20"><path d="M3 2l5.600 15 2.700-6.200L17.500 8.200z"/></svg></span>
+        </div>
+        <div class="packets" id="packets" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs" role="group" aria-label="Escolher aplicativo">
+      <button type="button" data-tab="ads"><svg class="ic " aria-hidden="true"><use href="#i-meta"/></svg><span>Anúncios</span></button><button type="button" data-tab="wa"><svg class="ic " aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></button><button type="button" data-tab="crm"><svg class="ic " aria-hidden="true"><use href="#i-grid"/></svg><span>CRM</span></button><button type="button" data-tab="ig"><svg class="ic " aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></button>
+    </div>
+    <div class="under">
+      <ul class="log" id="log"></ul>
+      <p>Demonstração. Empresas, nomes e números são fictícios.</p>
+      <button class="replay" id="replay" type="button">Ver desde o começo</button>
+    </div>
+    </div>
+  </section>
+
+  <section class="portas" id="portas" aria-labelledby="portas-t">
+    <div class="portas__pin">
+    <header class="portas__head">
+      <h2 id="portas-t">Por onde você quer começar?</h2>
+      <p>Aprenda no seu ritmo, tenha alguém ao seu lado ou leve a IA pronta para a sua empresa.</p>
+    </header>
+
+    <nav class="pt" id="pt" aria-label="Escolha uma opção">
+      <a href="#aprender" class="is-on" aria-current="true"><b>Aprender IA</b><span>Aulas grátis</span></a>
+      <a href="#mentoria"><b>Mentoria individual</b><span>Ao vivo, só com você</span></a>
+      <a href="#empresas"><b>IA para empresas</b><span>Sistema sob medida</span></a>
+      <a href="#advisor"><b>Advisor de IA</b><span>Apoio na decisão</span></a>
+    </nav>
+
+    <div class="trilho" id="trilho"><div class="trilho__in">
+
+      <article class="cena cena--aprender is-on" id="aprender" data-cena="aprender">
+        <div class="cena__copy">
+          <h3>Aprender IA</h3>
+          <p class="cena__who">Do zero, sem programar e sem pagar.</p>
+          <p>São 20 aulas curtas em 3 módulos. Cada módulo tem uma apostila para imprimir e usar no trabalho.</p>
+          <div class="cena__cta"><a class="btn btn--or" href="https://academy.opria.tech" target="_blank" rel="noopener" data-turma><span>Entrar nas aulas grátis</span></a><button class="lnk" type="button" data-conversa="lista">Lista de espera do próximo curso</button></div>
+        </div>
+        <div class="cena__palco">
+          <div class="yt" id="yt">
+            <div class="yt__tela"><img data-yt-img data-adia="assets/portas/aula-12.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="960" height="540"><button type="button" class="yt__play" aria-label="Assistir à aula aqui"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.500 7.700a8.500 8.500 0 0 0-6-6C55.300.300 34 .300 34 .300S12.700.300 7.500 1.700a8.500 8.500 0 0 0-6 6C.100 13 .100 24 .100 24s0 11 1.400 16.300a8.500 8.500 0 0 0 6 6C12.700 47.700 34 47.700 34 47.700s21.300 0 26.500-1.400a8.500 8.500 0 0 0 6-6C67.900 35 67.900 24 67.900 24s0-11-1.400-16.300z" fill="#F00"/><path d="M27 34.500L45 24 27 13.500z" fill="#fff"/></svg></button><em data-yt-t>2:25</em></div>
+            <p class="yt__tit"><img src="assets/brasao-144.webp" alt="" width="36" height="36"><span><b data-yt-tit>Como fazer um bom prompt: 5 letras que mudam a resposta</b><small>Opria Academy · aula gratuita</small></span></p>
+          </div>
+          <div class="yt__lista" role="group" aria-label="Escolher a aula"></div>
+          <div class="livros" aria-hidden="true"><img data-adia="assets/portas/ap3.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="420" height="594"><img data-adia="assets/portas/ap2.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="420" height="594"><img data-adia="assets/portas/ap1.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="420" height="594"></div>
+        </div>
+      </article>
+
+      <article class="cena cena--mentoria" id="mentoria" data-cena="mentoria">
+        <div class="cena__copy">
+          <h3>Mentoria individual</h3>
+          <p class="cena__who">Você monta, com alguém ao lado.</p>
+          <p>Encontros por vídeo em cima do seu trabalho ou da sua empresa. O que for montado fica nas suas contas.</p>
+          <div class="cena__cta"><button class="btn btn--or" type="button" data-conversa="mentoria"><span>Quero uma conversa</span></button></div>
+          <p class="cena__demo">Encontro de demonstração, com dados fictícios.</p>
+        </div>
+        <div class="cena__palco" aria-hidden="true">
+          <div class="gm">
+            <div class="gm__top"><span><img data-adia="assets/portas/joao.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="24" height="24">João Victor está apresentando</span></div>
+            <div class="vs">
+              <div class="vs__tit"><i></i><i></i><i></i><span>agente-propostas</span></div>
+              <div class="vs__meio">
+                <ul class="vs__arq"><li class="dir">agente-propostas</li><li>instrucao.md</li><li>precos.csv</li><li>regras.ts</li><li class="is-on">server.ts</li><li>testes.ts</li><li>.env</li></ul>
+                <div class="vs__ed"><div class="vs__aba"><span>server.ts</span><span>regras.ts</span></div><ol data-vs></ol></div>
+              </div>
+              <div class="vs__term"><p><b>TERMINAL</b><span>PROBLEMAS</span><span>SAÍDA</span></p><div data-term></div></div>
+            </div>
+            <aside class="gm__lado">
+              <div class="gm__v is-foto" data-voz="j"><img data-adia="assets/portas/joao.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="480" height="480"><span>João Victor</span><i></i></div>
+              <div class="gm__v" data-voz="p"><b>P</b><span>Paula</span><i></i></div>
+              <div class="gm__chat"><h5>Mensagens na chamada</h5><div data-chat></div><p>Enviar uma mensagem</p></div>
+            </aside>
+            <div class="gm__bar"><span>14:32&ensp;|&ensp;Encontro 3</span><div><i><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg></i><i><svg class="ic " aria-hidden="true"><use href="#i-video"/></svg></i><i class="is-share"><svg class="ic " aria-hidden="true"><use href="#m-tela"/></svg></i><i><svg class="ic " aria-hidden="true"><use href="#m-mao"/></svg></i><i class="is-end"><svg class="ic " aria-hidden="true"><use href="#i-phone"/></svg></i></div><div class="gm__dir"><i><svg class="ic " aria-hidden="true"><use href="#m-gente"/></svg></i><i class="is-on"><svg class="ic " aria-hidden="true"><use href="#m-chat"/></svg></i></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena cena--empresas" id="empresas" data-cena="empresas">
+        <div class="cena__copy">
+          <h3>IA para empresas</h3>
+          <p class="cena__who">A sua operação em uma tela, com a rotina já feita.</p>
+          <p>A gente conhece a sua empresa, liga os sistemas que você já usa e coloca agentes na rotina. O que envolve dinheiro ou cliente espera a sua aprovação até você liberar.</p>
+          <div class="cena__cta"><button class="btn btn--or" type="button" data-conversa="empresas"><span>Agendar conversa</span></button></div>
+          <p class="cena__demo">Painel de demonstração, com dados fictícios.</p>
+        </div>
+        <div class="cena__palco">
+          <div class="op">
+            <aside class="op__menu" aria-hidden="true"><b>Alvora<br>Construtora</b><ul><li class="is-on">Visão geral</li><li>Vendas</li><li>Propostas</li><li>Financeiro</li><li>Obras</li><li>Contratos</li></ul><h6>Agentes</h6><ul class="op__ag"><li>Comercial</li><li>Compras</li><li>Financeiro</li></ul><p>Marcos Alves<small>Diretor</small></p></aside>
+            <header class="op__top"><b>Visão geral</b><em>Dezembro de 2026</em></header>
+            <dl class="op__kpi"><div><dt>Vendas no mês</dt><dd data-op-v>R$ 18,4 mi</dd><small>+12% sobre novembro</small></div><div><dt>Propostas enviadas</dt><dd data-op-p>38</dd><small>27 pelos agentes</small></div><div><dt>Primeira resposta</dt><dd>1min 40s</dd><small>antes, 3h 20min</small></div><div><dt>A receber em 30 dias</dt><dd>R$ 6,1 mi</dd><small>2 parcelas em atraso</small></div></dl>
+            <div class="op__graf" aria-hidden="true"><p><b>Vendas por mês</b><span>em milhões de reais</span></p><svg viewBox="0 0 600 170" preserveAspectRatio="none"><path class="gr" d="M0 42H600M0 84H600M0 126H600"/><path class="ar" data-op-a/><path class="li" data-op-l/></svg><ol><li>jan</li><li>mar</li><li>mai</li><li>jul</li><li>set</li><li>nov</li><li>dez</li></ol></div>
+            <section class="op__fila"><h5>Aguardando a sua aprovação <b data-op-c>3</b></h5><ul data-op-f></ul></section>
+            <section class="op__log" aria-hidden="true"><h5>Atividade dos agentes</h5><ul data-op-log></ul></section>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena cena--advisor" id="advisor" data-cena="advisor">
+        <img class="cena__fundo" data-adia="assets/portas/sala.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1600" height="893">
+        <div class="cena__copy">
+          <h3>Advisor de IA</h3>
+          <p class="cena__who">Um especialista na hora de decidir.</p>
+          <p>Comprar pronto ou construir, por onde começar, que dado pode ir para a IA. Conte o que você precisa decidir e a gente conversa sobre o formato.</p>
+          <div class="cena__cta"><button class="btn btn--or" type="button" data-conversa="advisor"><span>Falar com a gente</span></button></div>
+          <p class="cena__demo">Documento de demonstração, com dados fictícios.</p>
+        </div>
+        <div class="cena__palco" aria-hidden="true">
+          <div class="gdoc">
+            <header><i class="gd__ico"></i><span><b>Agendamento com IA: comprar ou construir?</b><small>Arquivo&ensp; Editar&ensp; Ver&ensp; Inserir&ensp; Formatar</small></span></header>
+            <div class="gdoc__mesa"><div class="gdoc__pag"><h5>Hospital Solenne · pauta da diretoria</h5><table><thead><tr><th></th><th>Comprar pronto</th><th>Construir</th></tr></thead><tbody><tr><td>Início</td><td>6 semanas</td><td>7 meses</td></tr><tr><td>Primeiro ano</td><td>R$ 186 mil</td><td>R$ 640 mil</td></tr><tr data-doc-dado><td>Dados</td><td>No fornecedor</td><td>No hospital</td></tr></tbody></table><h5>Decisão</h5><p data-doc-dec></p></div>
+              <div class="gdoc__com" data-doc-com></div></div>
+          </div>
+        </div>
+      </article>
+    </div></div>
+    </div>
+
+    <dialog class="conv" id="conv" aria-labelledby="conv-t">
+      <form method="dialog" id="conv-f" novalidate>
+        <button class="conv__x" type="button" aria-label="Fechar"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <h3 id="conv-t">Quero uma conversa</h3>
+        <p class="conv__sub">Três respostas e a conversa continua no WhatsApp.</p>
+        <label>Seu nome<input name="nome" autocomplete="given-name" maxlength="60" required></label>
+        <fieldset><legend>Hoje você é</legend><div class="seg"><label><input type="radio" name="perfil" value="Tenho uma empresa" required><span>Dono de empresa</span></label><label><input type="radio" name="perfil" value="Trabalho por conta própria"><span>Autônomo</span></label><label><input type="radio" name="perfil" value="Trabalho em uma empresa"><span>CLT</span></label></div></fieldset>
+        <label>O que você quer resolver com IA?<textarea name="caso" rows="3" maxlength="400" required placeholder="Ex.: responder orçamentos mais rápido"></textarea></label>
+        <p class="conv__err" role="alert" hidden></p>
+        <button class="btn btn--or" type="submit"><span>Continuar no WhatsApp</span></button>
+        <p class="conv__leg">O WhatsApp abre com a mensagem pronta. Ela só vai quando você tocar em enviar. Este site não guarda as respostas.</p>
+      </form>
+    </dialog>
+  </section>
+
+  <section class="ag" id="agente" aria-labelledby="ag-t">
+    <div class="ag__amb" data-ag-amb aria-hidden="true"></div>
+    <div class="ag__in">
+      <header class="ag__head">
+        <h2 id="ag-t">Qual agente a sua empresa precisa primeiro?</h2>
+        <p>Escolha o seu negócio e veja o agente trabalhar nele.</p>
+      </header>
+      <div class="ag__palco">
+        <div class="ag__perg"><div data-ag-perg></div><div class="ag__pe" data-ag-pe aria-live="polite" hidden></div></div>
+        <div class="ag__tela" id="ag-tela">
+          <div class="bot ag__bot" aria-hidden="true"><span class="bot__tag"><b data-ag-nome></b><i data-ag-say></i></span><span class="bot__flip"><span class="opi"></span></span></div>
+          <div class="win ag__win">
+            <div class="wb" aria-hidden="true"><i></i><i></i><i></i><span data-ag-url></span><b data-ag-emp></b></div>
+            <div class="ag__app"><div class="ag__cena" data-ag-cena aria-hidden="true"></div><aside class="ag__rail"><h3>O que ele consulta</h3><ul data-ag-mat></ul><h3 class="ag__h2">O que ele está fazendo</h3><ol data-ag-log></ol><div class="ag__fim" data-ag-fim aria-live="polite"></div></aside></div>
+          </div>
+        </div>
+      </div>
+      <p class="ag__demo">Demonstração. Empresas, nomes e números são fictícios.</p>
+    </div>
+  </section>
+
+  <section class="tm" id="comunidade" aria-labelledby="tm-t">
+    <canvas class="tm__cv" data-tm aria-hidden="true"></canvas>
+    <div class="tm__in">
+      <h2 id="tm-t"><span>Comunidade Opria</span><b><i>+</i>300</b></h2>
+      <p class="tm__p">pessoas aprendendo a usar IA no trabalho.</p>
+      <a class="btn" href="https://academy.opria.tech" target="_blank" rel="noopener" data-turma="Entrar na comunidade">Entrar na comunidade</a>
+      <p class="tm__f">Grupo da Turma 1 no WhatsApp: 307 participantes em 22/12/2026.</p>
+    </div>
+  </section>
+  <section class="qs" id="quem-somos" aria-label="Quem somos">
+    <article class="qp qp--j">
+      <figure class="qp__f"><img src="assets/gente/joao.webp" alt="João Victor Parreira, de terno, sentado à mesa do escritório" width="1320" height="1299" loading="lazy" fetchpriority="low"></figure>
+      <div class="qp__t">
+        <p class="qp__q">Quem ensina</p>
+        <h2>João Victor Parreira</h2>
+        <p class="qp__c">Sócio de marketing<span>Opria</span></p>
+        <p class="qp__b">Sócio da Opria, empresa que implanta IA em negócios. Usa IA todo dia na operação e ensina o que funciona na prática.</p>
+        <dl class="qp__n"><div><dt>5</dt><dd>certificados em IA concluídos</dd></div><div><dt>3</dt><dd>pela Anthropic, 2 com nota 10/10</dd></div><div><dt>4</dt><dd>cursos em andamento, de Harvard a AWS</dd></div></dl>
+        <dl class="qp__l"><div><dt>Formação</dt><dd>Bacharel em Direito</dd></div><div><dt>Pós-graduação</dt><dd>IA Aplicada <small>UniPDS · em andamento</small></dd></div></dl>
+      </div>
+      <div class="qp__s">
+        <div class="qp__h"><h3>Currículo em IA</h3><p>Clique em um selo para ver o certificado</p></div>
+        <ul class="sl">
+          <li><button type="button" data-cert="0" aria-label="Ver o certificado AI Fluency: Framework and Foundations, Anthropic · Claude Academy"><img src="assets/gente/cert-04.webp" alt="" loading="lazy" width="960" height="720" fetchpriority="low"><b>AI Fluency: Framework and Foundations</b><span>Anthropic · Claude Academy · nov/2026</span><em>Nota 10/10</em><u>Ver</u></button></li>
+          <li><button type="button" data-cert="1" aria-label="Ver o certificado AI Capabilities and Limitations, Anthropic · Claude Academy"><img src="assets/gente/cert-03.webp" alt="" loading="lazy" width="960" height="720" fetchpriority="low"><b>AI Capabilities and Limitations</b><span>Anthropic · Claude Academy · nov/2026</span><em>Nota 10/10</em><u>Ver</u></button></li>
+          <li><button type="button" data-cert="2" aria-label="Ver o certificado Claude 101, Anthropic · Claude Academy"><img src="assets/gente/cert-02.webp" alt="" loading="lazy" width="960" height="720" fetchpriority="low"><b>Claude 101</b><span>Anthropic · Claude Academy · nov/2026</span><u>Ver</u></button></li>
+          <li><button type="button" data-cert="3" aria-label="Ver o certificado Introduction to Generative AI, Google Cloud"><img src="assets/gente/selo-01.webp" alt="" loading="lazy" width="960" height="720" fetchpriority="low"><b>Introduction to Generative AI</b><span>Google Cloud · nov/2026</span><u>Ver</u></button></li>
+          <li><button type="button" data-cert="4" aria-label="Ver o certificado Fluência de IA · trilha completa, Microsoft Learn"><img src="assets/gente/selo-05.webp" alt="" loading="lazy" width="960" height="720" fetchpriority="low"><b>Fluência de IA · trilha completa</b><span>Microsoft Learn · nov/2026</span><u>Ver</u></button></li>
+        </ul>
+        <div class="qp__h qp__h--2"><h3>Em andamento</h3><p class="agora">estudando agora</p></div>
+        <ul class="an">
+          <li><i class="unipds"><img src="assets/gente/unipds.webp" alt="" loading="lazy" fetchpriority="low"></i><small>Pós-graduação</small><b>Engenharia de Software em IA Aplicada</b><span>UniPDS · 16 disciplinas · desde 16/11/2026</span></li>
+          <li><i class="harvard"><img src="assets/gente/harvard.svg" alt="" loading="lazy" fetchpriority="low"></i><b>CS50 AI</b><span>Harvard · edX</span></li>
+          <li><i class="aws"><img src="assets/gente/aws.svg" alt="" loading="lazy" fetchpriority="low"></i><b>IA Sem Limites</b><span>AWS Treina</span></li>
+          <li><i class="salesforce"><img src="assets/gente/salesforce.svg" alt="" loading="lazy" fetchpriority="low"></i><b>Agentblazer Champion</b><span>Salesforce Trailhead</span></li>
+          <li><i class="cisco"><img src="assets/gente/cisco.svg" alt="" loading="lazy" fetchpriority="low"></i><b>Introduction to Modern AI</b><span>Cisco Networking Academy</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="qp qp--h">
+      <figure class="qp__f"><img src="assets/gente/hugo.webp" alt="Hugo Nery sorrindo, de óculos e camisa polo escura" loading="lazy" width="1024" height="1024" fetchpriority="low"></figure>
+      <div class="qp__t">
+        <p class="qp__q">Quem constrói</p>
+        <h2>Hugo Nery</h2>
+        <p class="qp__c">Sócio técnico<span>Opria</span></p>
+        <p class="qp__b">Forward Deployed AI Engineer com mais de 7 anos de experiência no digital.</p>
+        <h3 class="esp__t">Especialista em</h3>
+        <ul class="esp"><li>Desenvolvimento AI-first</li><li>Agentes autônomos</li><li>Automação de processos</li><li>Plataformas SaaS</li><li>IA para escalar operações comerciais</li></ul>
+        <dl class="qp__l"><div><dt>Na Opria</dt><dd>Head de Tecnologia e Inovação</dd></div><div><dt>Na prática</dt><dd>Entra na operação da empresa e monta a IA ali dentro</dd></div></dl>
+      </div>
+      <div class="qp__s">
+        <div class="cam">
+          <div class="cam__h"><h3>Um sistema que ele colocou no ar.</h3><p>Este é o caminho da matrícula na Opria Academy. É o mesmo tipo de automação que a Opria monta para empresas.</p></div>
+          <ol>
+            <li><div class="cam__v c1" aria-hidden="true"><div><small>Nome</small><p><s>Marina Souza</s></p><small>WhatsApp</small><p><s>(62) 9••••-••00</s></p><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.500 9.400l3 3L13.500 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div></div><b>Você se inscreve</b><span>A ficha confere cada resposta antes de gravar.</span></li>
+            <li><div class="cam__v c2" aria-hidden="true"><div><i></i><p>Marina<svg viewBox="0 0 18 18"><path d="M5 8V6a4 4 0 0 1 8 0v2M4 8h10v7H4z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg></p><i></i><i></i></div></div><b>O banco guarda</b><span>Cada aluno só enxerga os próprios dados.</span></li>
+            <li><div class="cam__v c3" aria-hidden="true"><div><small>Novos</small><p>Marina<em>agora</em></p><i></i></div><div><small>Contato</small><i></i><i></i></div></div><b>O CRM recebe sozinho</b><span>Sua inscrição aparece para a equipe, sem ninguém copiar planilha.</span></li>
+            <li><div class="cam__v c4" aria-hidden="true"><div><img src="assets/portas/aula-11.webp" alt="" loading="lazy" fetchpriority="low"><p>Olá, Marina</p><i></i></div></div><b>Sua área abre</b><span>Aulas e materiais ficam prontos no seu login.</span></li>
+          </ol>
+        </div>
+        <div class="qp__h qp__h--2"><h3>Outros sistemas que ele construiu</h3></div>
+        <ul class="sis">
+          <li><div class="sis__v v-crm" aria-hidden="true"><p class="onda"><i style="--k:3"></i><i style="--k:6"></i><i style="--k:9"></i><i style="--k:5"></i><i style="--k:11"></i><i style="--k:7"></i><i style="--k:10"></i><i style="--k:4"></i><i style="--k:8"></i><i style="--k:6"></i><i style="--k:3"></i></p><div><small>Reunião</small><b>Ana, quinta às 10h</b><em><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.500 9.400l3 3L13.500 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmar</em></div></div><b>CRM com assistente de IA</b><span>Você fala ou escreve, ela monta a tarefa ou a reunião, e só grava depois do seu ok. A Opria usa.</span></li>
+          <li><div class="sis__v v-ag" aria-hidden="true"><div><small>Ficha da marca</small><i></i><i></i><i></i><i></i></div><div><svg viewBox="0 0 64 64"><path d="M12 24h32v14a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V24Zm32 4h4a7 7 0 0 1 0 14h-5M22 8c-3 4 3 6 0 10M33 8c-3 4 3 6 0 10" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Novo no cardápio</b></div></div><b>Agente de conteúdo para agência</b><span>Um chat por cliente: lê a ficha da marca, cria o post e anota o que aprendeu.</span></li>
+          <li><div class="sis__v v-dg" aria-hidden="true"><b>Quando quer começar?</b><em>Este mês</em><em>Só pesquisando</em></div><b>Diagnóstico que qualifica o lead</b><span>Uma conversa curta separa quem está pronto para comprar e leva para o WhatsApp.</span></li>
+          <li><div class="sis__v v-lj" aria-hidden="true"><div><svg viewBox="0 0 80 96"><defs><linearGradient id="lj1" x2="1"><stop stop-color="#0B4B57"/><stop offset=".32" stop-color="#2FA6AE"/><stop offset="1" stop-color="#083742"/></linearGradient><linearGradient id="lj2" x2="1"><stop stop-color="#AEBFC5"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#93A7AE"/></linearGradient></defs><rect x="34" y="3" width="12" height="20" rx="5" fill="#0B2A35"/><rect x="29" y="21" width="22" height="11" rx="2" fill="url(#lj2)"/><rect x="19" y="33" width="42" height="59" rx="8" fill="url(#lj1)"/><path d="M27 55h26M27 61h17" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".9"/></svg><b>R$ 89</b></div><div><svg viewBox="0 0 80 96"><rect x="12" y="34" width="56" height="18" rx="5" fill="url(#lj2)"/><rect x="15" y="52" width="50" height="38" rx="8" fill="url(#lj1)"/><path d="M26 68h28M26 74h16" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".9"/></svg><b>R$ 59</b></div><em>+120 pontos</em></div><b>Loja virtual com comunidade</b><span>Vitrine, pedido, pagamento e programa de pontos no mesmo sistema.</span></li>
+        </ul>
+        <p class="est"><span class="agora">estudando agora</span><span>Anthropic Academy, Hugging Face (agentes e MCP) e Kaggle Learn</span></p>
+      </div>
+    </article>
+    <dialog class="cert" data-cert-d aria-labelledby="cert-t"><button type="button" class="cert__x" aria-label="Fechar">×</button><img alt="" data-cert-i><div><small></small><b id="cert-t"></b><p></p></div></dialog>
+  </section>
+
+  <section class="cf" id="como-funciona" aria-labelledby="cf-t">
+    <header class="cf__head"><h2 id="cf-t">Como um agente entra na sua empresa</h2><p>São três passos. Em cada um, quem decide é você.</p></header>
+    <div class="cf__pilha">
+      <article class="cf__c" style="--i:0"><div class="cf__in">
+        <div class="cf__t"><b class="cf__n">1</b><h3>Você conta como a empresa funciona</h3><p>Uma conversa por vídeo, ou presencial em Goiânia. A primeira não tem custo. A gente quer entender o que mais toma o seu tempo e onde a informação está hoje.</p><button class="btn" type="button" data-conversa="empresas">Marcar a conversa</button></div>
+        <div class="cf__v cf1" data-cf aria-hidden="true"><div class="bot cf__bot is-type" aria-hidden="true"><span class="bot__tag"><b>Assistente</b><i data-say>anotando</i></span><span class="bot__flip"><span class="opi"></span></span></div>
+          <div class="win"><div class="wb" aria-hidden="true"><i></i><i></i><i></i><span>Primeira conversa</span><b>Alvora Construtora</b></div><div class="cf1__b">
+            <ol class="cf1__t"><li style="--d:0.2s"><span class="av" style="--a:#3C6E8F">M</span><div><b>Marcos</b><p>Chegam uns <mark>40 pedidos de preço por dia</mark> no WhatsApp.</p></div></li><li style="--d:2.1s" class="nos"><img src="assets/portas/joao.webp" alt="" loading="lazy" width="34" height="34" fetchpriority="low"><div><b>Opria</b><p>E quem responde?</p></div></li><li style="--d:3.0s"><span class="av" style="--a:#3C6E8F">M</span><div><b>Marcos</b><p>Duas pessoas respondem. A proposta leva <mark>dois dias</mark>, porque a tabela tem três versões.</p></div></li><li style="--d:5.2s" class="nos"><img src="assets/portas/joao.webp" alt="" loading="lazy" width="34" height="34" fetchpriority="low"><div><b>Opria</b><p>E depois da proposta?</p></div></li><li style="--d:6.0s"><span class="av" style="--a:#3C6E8F">M</span><div><b>Marcos</b><p>Aí <mark>alguém precisa lembrar</mark> de cobrar.</p></div></li></ol>
+            <div class="cf1__n"><h4>O que toma tempo</h4><ul><li style="--d:.55s"><i><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></i><b>Responder preço</b><span>40 pedidos por dia, no WhatsApp</span></li><li style="--d:1.35s"><i><svg class="ic" aria-hidden="true"><use href="#a-doc"/></svg></i><b>Fazer proposta</b><span>2 dias, com 3 versões da tabela</span></li><li style="--d:2.15s"><i><svg class="ic" aria-hidden="true"><use href="#a-moeda"/></svg></i><b>Cobrar</b><span>Depende de alguém lembrar</span></li></ul></div>
+          </div></div>
+        </div>
+      </div></article>
+      <article class="cf__c" style="--i:1"><div class="cf__in">
+        <div class="cf__t"><b class="cf__n">2</b><h3>Você recebe o desenho e o preço</h3><p>O que o agente faz, onde ele consulta e o que só sai com o seu ok. O orçamento vem junto, por escrito.</p></div>
+        <div class="cf__v cf2" data-cf aria-hidden="true">
+          <div class="win"><div class="wb" aria-hidden="true"><i></i><i></i><i></i><span>Desenho do agente</span><b>Alvora Construtora</b></div><div class="cf2__b"><svg class="cf2__l"></svg>
+            <ul class="cf2__e"><li class="tit">Onde ele consulta</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></i><b>WhatsApp</b><span>pedidos de preço</span></li><li><i><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></i><b>Tabela de preços</b><span>uma versão só</span></li><li><i><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></i><b>Agenda</b><span>horários livres</span></li></ul>
+            <div class="cf2__c"><div class="cf2__o"><div class="bot is-type"><span class="bot__flip"><span class="opi"></span></span></div></div><p>Agente de atendimento</p></div>
+            <ul class="cf2__s"><li class="tit">O que ele faz</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></i><b>Responder</b><span>preço e prazo</span></li><li><i><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></i><b>Marcar visita</b><span>na sua agenda</span></li><li class=ok><i><svg class="ic" aria-hidden="true"><use href="#a-doc"/></svg></i><b>Proposta</b><span>só com o seu ok</span></li></ul>
+          </div><p class="cf2__p">Orçamento: implantação e mensalidade, por escrito</p></div>
+        </div>
+      </div></article>
+      <article class="cf__c" style="--i:2"><div class="cf__in">
+        <div class="cf__t"><b class="cf__n">3</b><h3>O agente trabalha do jeito que você liberou</h3><p>A gente monta, testa com casos reais e treina a equipe. No começo, tudo espera o seu ok. Depois, você decide o que ele já pode fazer.</p><p class="cf__exp">Experimente: mude uma permissão e veja o que acontece.</p></div>
+        <div class="cf__v cf3" data-cf><div class="bot cf__bot " aria-hidden="true"><span class="bot__tag"><b>Atendimento</b><i data-say>espera o seu ok</i></span><span class="bot__flip"><span class="opi"></span></span></div>
+          <div class="win"><div class="wb" aria-hidden="true"><i></i><i></i><i></i><span>O que ele pode fazer</span><b>Alvora Construtora</b></div><form class="cf3__b" onsubmit="return false"><div class="cf3__r" role="radiogroup" aria-labelledby="rg-0" data-r="0"><b id="rg-0">Responder dúvida de preço</b><div class="cf3__s"><label><input type="radio" name="rg0" value="0"><span>Pode fazer</span></label><label><input type="radio" name="rg0" value="1" checked><span>Pede ok</span></label><label><input type="radio" name="rg0" value="2"><span>Só você</span></label></div></div><div class="cf3__r" role="radiogroup" aria-labelledby="rg-1" data-r="1"><b id="rg-1">Marcar visita</b><div class="cf3__s"><label><input type="radio" name="rg1" value="0"><span>Pode fazer</span></label><label><input type="radio" name="rg1" value="1" checked><span>Pede ok</span></label><label><input type="radio" name="rg1" value="2"><span>Só você</span></label></div></div><div class="cf3__r" role="radiogroup" aria-labelledby="rg-2" data-r="2"><b id="rg-2">Enviar proposta</b><div class="cf3__s"><label><input type="radio" name="rg2" value="0"><span>Pode fazer</span></label><label><input type="radio" name="rg2" value="1" checked><span>Pede ok</span></label><label><input type="radio" name="rg2" value="2"><span>Só você</span></label></div></div><div class="cf3__r" role="radiogroup" aria-labelledby="rg-3" data-r="3"><b id="rg-3">Dar desconto</b><div class="cf3__s"><label><input type="radio" name="rg3" value="0"><span>Pode fazer</span></label><label><input type="radio" name="rg3" value="1"><span>Pede ok</span></label><label><input type="radio" name="rg3" value="2" checked><span>Só você</span></label></div></div></form>
+          <p class="cf3__l" aria-live="polite"><time>14:32</time><span data-reg></span></p></div>
+        </div>
+      </div></article>
+    </div>
+    <p class="cf__demo">Demonstração. Empresas, nomes e números são fictícios.</p>
+  </section>
+  <section class="pf" id="perguntas" aria-labelledby="pf-t">
+    <div class="pf__in">
+      <header><h2 id="pf-t">Perguntas antes de começar</h2><p>Não achou a sua?</p><button class="btn btn--ln" type="button" data-conversa="pergunta">Perguntar no WhatsApp</button></header>
+      <div class="pf__l">
+        <details name="pf" open><summary>Quanto custa colocar um agente na minha empresa?<i aria-hidden="true"></i></summary><p>O preço é sob medida, porque depende do que o agente vai fazer e de onde estão as informações. A primeira conversa não tem custo, e você recebe o orçamento por escrito.</p></details>
+        <details name="pf"><summary>Em quanto tempo fica pronto?<i aria-hidden="true"></i></summary><p>Depende da operação. Um agente de uma única tarefa pode ficar pronto em poucos dias. Quando ele precisa ligar vários sistemas, leva mais. O prazo vai escrito no orçamento.</p></details>
+        <details name="pf"><summary>O agente fala sozinho com o meu cliente?<i aria-hidden="true"></i></summary><p>Só no que você liberar. No começo, tudo espera o seu ok. E ele se apresenta como assistente virtual.</p></details>
+        <details name="pf"><summary>E os dados dos meus clientes?<i aria-hidden="true"></i></summary><p>Antes de ligar, fica definido por escrito quais dados o agente vê, onde eles ficam e quem tem acesso. Ele recebe só o acesso que a tarefa pede.</p></details>
+        <details name="pf"><summary>Preciso trocar o sistema que eu já uso?<i aria-hidden="true"></i></summary><p>A gente começa pelo que você já tem: WhatsApp, planilha ou sistema. Na primeira conversa, a gente olha o que dá para ligar ao agente.</p></details>
+        <details name="pf"><summary>Qual a diferença entre as aulas, a mentoria e a IA para empresas?<i aria-hidden="true"></i></summary><p>Nas aulas, você aprende no seu ritmo. Na mentoria, você monta com alguém ao lado. Na IA para empresas, a Opria monta, coloca para rodar e continua cuidando.</p></details>
+        <details name="pf"><summary>Preciso saber programar para aprender?<i aria-hidden="true"></i></summary><p>Não. Os Módulos 1 e 2 usam o ChatGPT gratuito, no celular ou no computador, e o Módulo 3 ensina automação sem código.</p></details>
+        <details name="pf"><summary>Vocês atendem fora de Goiânia?<i aria-hidden="true"></i></summary><p>Sim, por vídeo, em todo o Brasil. Em Goiânia, a conversa também pode ser presencial.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="fx" aria-labelledby="fx-t">
+    <h2 id="fx-t">Conte o que mais toma o seu tempo</h2>
+    <div class="fx__b"><button class="btn" type="button" data-conversa="geral">Falar com a gente</button><a class="btn btn--ln" href="https://academy.opria.tech" target="_blank" rel="noopener" data-turma>Entrar nas aulas grátis</a></div>
+  </section>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa colocar um agente na minha empresa?", "acceptedAnswer": {"@type": "Answer", "text": "O preço é sob medida, porque depende do que o agente vai fazer e de onde estão as informações. A primeira conversa não tem custo, e você recebe o orçamento por escrito."}}, {"@type": "Question", "name": "Em quanto tempo fica pronto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da operação. Um agente de uma única tarefa pode ficar pronto em poucos dias. Quando ele precisa ligar vários sistemas, leva mais. O prazo vai escrito no orçamento."}}, {"@type": "Question", "name": "O agente fala sozinho com o meu cliente?", "acceptedAnswer": {"@type": "Answer", "text": "Só no que você liberar. No começo, tudo espera o seu ok. E ele se apresenta como assistente virtual."}}, {"@type": "Question", "name": "E os dados dos meus clientes?", "acceptedAnswer": {"@type": "Answer", "text": "Antes de ligar, fica definido por escrito quais dados o agente vê, onde eles ficam e quem tem acesso. Ele recebe só o acesso que a tarefa pede."}}, {"@type": "Question", "name": "Preciso trocar o sistema que eu já uso?", "acceptedAnswer": {"@type": "Answer", "text": "A gente começa pelo que você já tem: WhatsApp, planilha ou sistema. Na primeira conversa, a gente olha o que dá para ligar ao agente."}}, {"@type": "Question", "name": "Qual a diferença entre as aulas, a mentoria e a IA para empresas?", "acceptedAnswer": {"@type": "Answer", "text": "Nas aulas, você aprende no seu ritmo. Na mentoria, você monta com alguém ao lado. Na IA para empresas, a Opria monta, coloca para rodar e continua cuidando."}}, {"@type": "Question", "name": "Preciso saber programar para aprender?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Os Módulos 1 e 2 usam o ChatGPT gratuito, no celular ou no computador, e o Módulo 3 ensina automação sem código."}}, {"@type": "Question", "name": "Vocês atendem fora de Goiânia?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, por vídeo, em todo o Brasil. Em Goiânia, a conversa também pode ser presencial."}}]}</script>
+</main>
+<footer class="rd">
+  <div class="rd__in">
+    <div class="rd__m"><p class="nav__brand"><img src="assets/brasao-144.webp" alt="" loading="lazy" width="44" height="44" fetchpriority="low">Opria Academy</p><p>Centro de capacitação em inteligência artificial e agentes de IA para empresas.</p></div>
+    <nav aria-label="Rodapé">
+      <div><h3>Caminhos</h3><a href="#aprender">Aulas grátis</a><a href="#mentoria">Mentoria individual</a><a href="#empresas">IA para empresas</a><a href="#advisor">Advisor de IA</a></div>
+      <div><h3>Opria</h3><a href="#quem-somos">Quem somos</a><a href="#comunidade">Comunidade</a><a href="#como-funciona">Como funciona</a><a href="#perguntas">Perguntas</a></div>
+      <div><h3>Contato</h3><a href="#conversa">WhatsApp</a><a href="mailto:contato@opria.tech">contato@opria.tech</a><a href="https://www.instagram.com/opriaacademy/" target="_blank" rel="noopener">@opriaacademy</a><a href="https://academy.opria.tech/entrar" target="_blank" rel="noopener">Área do aluno</a></div>
+    </nav>
+  </div>
+  <div class="rd__l"><p>Opria Tecnologia e Inovação Ltda · CNPJ 70.670.932/0001-27 · Goiânia/GO</p><p>Curso livre, sem reconhecimento do MEC · <a href="https://academy.opria.tech/privacidade" target="_blank" rel="noopener">Política de Privacidade</a></p></div>
+</footer>
+
+<script src="js/turma.js?v=71" defer></script>
+<script src="js/fundo.js?v=85" defer fetchpriority="high"></script>
+<script src="js/empresas.js?v=91" defer fetchpriority="high"></script>
+<script src="js/main.js?v=94" defer fetchpriority="high"></script>
+<script src="js/portas.js?v=91" defer></script>
+<script src="js/agente.js?v=90" defer></script>
+<script src="js/gente.js?v=74" defer></script>
+<script src="js/fim.js?v=9" defer></script>
+</body>
+</html>
